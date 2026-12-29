@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 import pytest
 from click.testing import CliRunner
@@ -10,7 +10,9 @@ def cli_runner():
 
 
 @pytest.fixture
-def tmp_work_dir(request, tmp_path):
-    os.chdir(tmp_path)
-    yield tmp_path
-    os.chdir(request.config.invocation_dir)
+def tmp_work_dir(monkeypatch, tmp_path):
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.chdir(project)
+    return project
