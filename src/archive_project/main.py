@@ -4,12 +4,19 @@ from shutil import make_archive
 import click
 
 
+def create_archive(target: Path | None = None) -> Path:
+    project = Path.cwd()
+    if target is None:
+        target = Path.home() / "Desktop"
+    archive = make_archive(
+        base_name=str(target / project.name),
+        format="zip",
+        root_dir=project,
+    )
+    return Path(archive)
+
+
 def main() -> int:
-    project = Path()
-    target = Path.home() / "Desktop"
-    zip_path = target / project.absolute().name
-
-    make_archive(base_name=str(zip_path), format="zip", root_dir=project)
-
-    click.echo(f"{zip_path}.zip was successfully created")
+    archive = create_archive()
+    click.echo(f"{archive} was successfully created")
     return 0
